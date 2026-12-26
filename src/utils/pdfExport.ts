@@ -37,7 +37,7 @@ export function exportCalculationToPdf(result: CalculationResult): void {
     23,
   );
   doc.text(
-    'NóminaClara · Cálculo local basado en normativa oficial AEAT y Seguridad Social',
+    'Calculadora IRPF · Cálculo local basado en normativa oficial AEAT y Seguridad Social',
     14,
     29,
   );
