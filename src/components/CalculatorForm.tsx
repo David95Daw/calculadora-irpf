@@ -178,7 +178,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
         badge={`Ejercicio ${input.fiscalYear}`}
       >
         {/* Modo de entrada anual / mensual */}
-        <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-slate-100 p-1 dark:bg-slate-800/80">
+        <div className="grid grid-cols-3 gap-1.5 rounded-xl bg-slate-100 p-1 dark:border dark:border-neutral-800 dark:bg-neutral-950">
           {(
             [
               { id: 'annual', label: 'Bruto anual' },
@@ -192,8 +192,8 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
               onClick={() => setSalaryMode(tab.id)}
               className={`rounded-lg px-2 py-1.5 text-xs font-semibold transition-all ${
                 salaryMode === tab.id
-                  ? 'bg-white text-teal-700 shadow-xs dark:bg-slate-900 dark:text-teal-300'
-                  : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                  ? 'bg-white text-teal-700 shadow-xs dark:bg-neutral-900 dark:text-teal-400'
+                  : 'text-slate-600 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-white'
               }`}
             >
               {tab.label}
@@ -234,8 +234,8 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
                 onClick={() => onChange((prev) => ({ ...prev, grossAnnualSalary: amt }))}
                 className={`font-numeric rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${
                   active
-                    ? 'border-teal-500 bg-teal-50 text-teal-700 dark:border-teal-500 dark:bg-teal-950/60 dark:text-teal-300'
-                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300'
+                    ? 'border-teal-500 bg-teal-50 text-teal-700 dark:border-teal-500 dark:bg-neutral-900 dark:text-teal-400'
+                    : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:bg-slate-50 dark:border-neutral-800 dark:bg-black dark:text-neutral-300 dark:hover:border-neutral-700'
                 }`}
               >
                 {(amt / 1000).toFixed(0)}k €
@@ -265,8 +265,8 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
                   onClick={() => handlePaymentsPreset(p.id)}
                   className={`rounded-xl border py-2 text-xs font-semibold transition ${
                     p.active
-                      ? 'border-teal-500 bg-teal-50 text-teal-700 dark:border-teal-400 dark:bg-teal-950/60 dark:text-teal-300'
-                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300'
+                      ? 'border-teal-500 bg-teal-50 text-teal-700 dark:border-teal-400 dark:bg-neutral-900 dark:text-teal-400'
+                      : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-neutral-800 dark:bg-black dark:text-neutral-300 dark:hover:border-neutral-700'
                   }`}
                 >
                   {p.label}
@@ -300,7 +300,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
               onChange={(e) =>
                 onChange((prev) => ({ ...prev, fiscalYear: Number(e.target.value) }))
               }
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-900 shadow-xs focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-900 shadow-xs focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/15 dark:border-neutral-800 dark:bg-black dark:text-white"
             >
               {fiscalYears.map((fy) => (
                 <option key={fy.year} value={fy.year}>
@@ -340,8 +340,8 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
                   }
                   className={`rounded-xl border px-2.5 py-2.5 text-center text-xs font-semibold transition ${
                     active
-                      ? 'border-teal-500 bg-teal-50 text-teal-800 shadow-xs dark:border-teal-400 dark:bg-teal-950/60 dark:text-teal-200'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-300'
+                      ? 'border-teal-500 bg-teal-50 text-teal-800 shadow-xs dark:border-teal-400 dark:bg-neutral-900 dark:text-teal-300'
+                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-neutral-800 dark:bg-black dark:text-neutral-300 dark:hover:border-neutral-700'
                   }`}
                 >
                   {EMPLOYMENT_STATUS_LABELS[status]}
@@ -378,7 +378,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
               onChange={(e) =>
                 onChange((prev) => ({ ...prev, region: e.target.value as RegionId }))
               }
-              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-900 shadow-xs focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+              className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-900 shadow-xs focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/15 dark:border-neutral-800 dark:bg-black dark:text-white"
             >
               {regions.map((r) => (
                 <option key={r.id} value={r.id}>
@@ -395,13 +395,13 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
         </div>
 
         {/* Particularidad fiscal del territorio elegido */}
-        <div className="rounded-xl border border-sky-200/70 bg-sky-50/70 px-3.5 py-2.5 text-xs leading-relaxed text-sky-900 dark:border-sky-900/60 dark:bg-sky-950/30 dark:text-sky-200">
+        <div className="rounded-xl border border-sky-200/70 bg-sky-50/70 px-3.5 py-2.5 text-xs leading-relaxed text-sky-900 dark:border-neutral-800 dark:bg-neutral-950 dark:text-sky-300">
           <span className="font-semibold">{activeRegion.name}:</span> {activeRegion.particularities}
         </div>
 
         {/* Campos exclusivos de TRABAJADOR EN ACTIVO (Progressive Disclosure) */}
         {input.employmentStatus === 'activo' && (
-          <div className="space-y-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5 dark:border-slate-800 dark:bg-slate-950/40">
+          <div className="space-y-3 rounded-xl border border-slate-200/80 bg-slate-50/50 p-3.5 dark:border-neutral-800 dark:bg-neutral-950">
             <div>
               <label
                 htmlFor="group-select"
@@ -421,7 +421,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
                     contributionGroup: Number(e.target.value) as ContributionGroupId,
                   }))
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/15 dark:border-neutral-800 dark:bg-black dark:text-white"
               >
                 {groups.map((g) => (
                   <option key={g.id} value={g.id}>
@@ -453,7 +453,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
                     contractType: e.target.value as ContractType,
                   }))
                 }
-                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/15 dark:border-neutral-800 dark:bg-black dark:text-white"
               >
                 {(Object.keys(CONTRACT_TYPE_LABELS) as ContractType[]).map((c) => (
                   <option key={c} value={c}>
@@ -495,8 +495,8 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
                   key={sit}
                   className={`flex cursor-pointer items-start gap-2.5 rounded-xl border px-3 py-2.5 text-xs transition ${
                     active
-                      ? 'border-teal-500 bg-teal-50/80 text-slate-900 dark:border-teal-400 dark:bg-teal-950/50 dark:text-white'
-                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900/60 dark:text-slate-300'
+                      ? 'border-teal-500 bg-teal-50/80 text-slate-900 dark:border-teal-400 dark:bg-neutral-900 dark:text-white'
+                      : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50 dark:border-neutral-800 dark:bg-black dark:text-neutral-300 dark:hover:border-neutral-700'
                   }`}
                 >
                   <input
@@ -636,7 +636,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
                   grade === 'ninguna' ? false : prev.taxpayerReducedMobilityOrAssistance,
               }));
             }}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/15 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-900 focus:border-teal-500 focus:outline-none focus:ring-4 focus:ring-teal-500/15 dark:border-neutral-800 dark:bg-black dark:text-white"
           >
             {(Object.keys(DISABILITY_GRADE_LABELS) as DisabilityGrade[]).map((g) => (
               <option key={g} value={g}>
@@ -672,7 +672,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
 
         {/* 4.2 Discapacidad de los hijos (solo si hay hijos) */}
         {input.childrenUnder25 > 0 && (
-          <div className="animate-fade-up space-y-2 rounded-xl border border-slate-200/80 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-950/40">
+          <div className="animate-fade-up space-y-2 rounded-xl border border-slate-200/80 bg-slate-50/60 p-3 dark:border-neutral-800 dark:bg-neutral-950">
             <h3 className="flex items-center text-xs font-bold text-slate-800 dark:text-slate-200">
               Discapacidad de los hijos (máx. {input.childrenUnder25})
               <InfoTooltip text="Se aplica el mínimo por discapacidad (3.000 € / 6.000 € con asistencia / 12.000 € si ≥65 %) prorrateado igual que el mínimo por descendientes." />
@@ -736,7 +736,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
 
         {/* 4.3 Discapacidad de los ascendientes (solo si hay ascendientes) */}
         {totalAscendants > 0 && (
-          <div className="animate-fade-up space-y-2 rounded-xl border border-slate-200/80 bg-slate-50/60 p-3 dark:border-slate-800 dark:bg-slate-950/40">
+          <div className="animate-fade-up space-y-2 rounded-xl border border-slate-200/80 bg-slate-50/60 p-3 dark:border-neutral-800 dark:bg-neutral-950">
             <h3 className="flex items-center text-xs font-bold text-slate-800 dark:text-slate-200">
               Discapacidad de los ascendientes (máx. {totalAscendants})
               <InfoTooltip text="Aplica los mínimos del art. 60.2 LIRPF divididos entre el número de contribuyentes que aplican el mínimo por ascendientes." />
@@ -840,7 +840,7 @@ export const CalculatorForm: React.FC<CalculatorFormProps> = ({
         <button
           type="button"
           onClick={onReset}
-          className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
+          className="flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-3 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 dark:border-neutral-800 dark:bg-black dark:text-neutral-300 dark:hover:bg-neutral-900"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           Restablecer

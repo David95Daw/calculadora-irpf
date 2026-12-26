@@ -40,7 +40,7 @@ export const RegulationsView: React.FC<RegulationsViewProps> = ({
           </p>
         </div>
 
-        <div className="flex gap-1.5 rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
+        <div className="flex gap-1.5 rounded-xl border border-slate-200 bg-white p-1 dark:border-neutral-800 dark:bg-black">
           {years.map((y) => (
             <button
               key={y.year}
@@ -60,7 +60,7 @@ export const RegulationsView: React.FC<RegulationsViewProps> = ({
 
       {/* Estado del ejercicio y fuentes */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-neutral-800 dark:bg-black">
           <div className="mb-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <CalendarCheck className="h-4.5 w-4.5 text-teal-600 dark:text-teal-400" />
@@ -82,13 +82,13 @@ export const RegulationsView: React.FC<RegulationsViewProps> = ({
           </p>
 
           <div className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
-            <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+            <div className="rounded-xl bg-slate-50 p-3 dark:border dark:border-neutral-800 dark:bg-neutral-950">
               <p className="text-[11px] text-slate-500 dark:text-slate-400">SMI anual referencia</p>
               <p className="font-numeric mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
                 {formatEur(cfg.smiAnnual, 0)}
               </p>
             </div>
-            <div className="rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+            <div className="rounded-xl bg-slate-50 p-3 dark:border dark:border-neutral-800 dark:bg-neutral-950">
               <p className="text-[11px] text-slate-500 dark:text-slate-400">Última revisión JSON</p>
               <p className="font-numeric mt-0.5 text-sm font-bold text-slate-900 dark:text-white">
                 {cfg.lastUpdated}
@@ -106,7 +106,7 @@ export const RegulationsView: React.FC<RegulationsViewProps> = ({
           </ul>
         </div>
 
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-neutral-800 dark:bg-black">
           <div className="mb-3 flex items-center gap-2">
             <BookOpen className="h-4.5 w-4.5 text-sky-600 dark:text-sky-400" />
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
@@ -121,7 +121,7 @@ export const RegulationsView: React.FC<RegulationsViewProps> = ({
                 href={src.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 transition hover:border-teal-400 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:border-teal-600"
+                className="flex items-start justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 transition hover:border-teal-400 dark:border-neutral-800 dark:bg-neutral-950 dark:hover:border-teal-600"
               >
                 <div>
                   <p className="text-xs font-bold text-slate-900 dark:text-white">{src.name}</p>
@@ -141,7 +141,7 @@ export const RegulationsView: React.FC<RegulationsViewProps> = ({
             </div>
             <p className="mt-1 text-[11px] leading-relaxed">
               Para incorporar el ejercicio 2028 o actualizar una tarifa autonómica, añade o edita el archivo{' '}
-              <code className="rounded bg-white/70 px-1 py-0.5 font-mono dark:bg-slate-900/60">
+              <code className="rounded bg-white/70 px-1 py-0.5 font-mono dark:bg-neutral-900">
                 fiscal/2028.json
               </code>
               ; el motor detecta automáticamente cualquier JSON nuevo al compilar.
@@ -151,7 +151,7 @@ export const RegulationsView: React.FC<RegulationsViewProps> = ({
       </div>
 
       {/* Tabla bases de cotización SS + Cuota de solidaridad */}
-      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-neutral-800 dark:bg-black">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <Scale className="h-4.5 w-4.5 text-amber-600 dark:text-amber-400" />
@@ -165,9 +165,9 @@ export const RegulationsView: React.FC<RegulationsViewProps> = ({
           </span>
         </div>
 
-        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800">
+        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-neutral-800">
           <table className="w-full text-left text-xs">
-            <thead className="bg-slate-50 text-slate-500 dark:bg-slate-800/70 dark:text-slate-400">
+            <thead className="bg-slate-50 text-slate-500 dark:bg-neutral-950 dark:text-neutral-400">
               <tr>
                 <th className="px-3 py-2 font-semibold">Grupo</th>
                 <th className="px-3 py-2 font-semibold">Categoría profesional</th>
@@ -226,7 +226,7 @@ export const RegulationsView: React.FC<RegulationsViewProps> = ({
 
       {/* Particularidades del territorio activo + Limitaciones */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-neutral-800 dark:bg-black">
           <h2 className="text-sm font-bold text-slate-900 dark:text-white">
             Territorio seleccionado: {region.name}
           </h2>
@@ -238,7 +238,7 @@ export const RegulationsView: React.FC<RegulationsViewProps> = ({
           </p>
         </div>
 
-        <div className="rounded-2xl border border-rose-200/70 bg-rose-50/40 p-5 shadow-xs dark:border-rose-900/50 dark:bg-rose-950/20">
+        <div className="rounded-2xl border border-rose-200/70 bg-rose-50/40 p-5 shadow-xs dark:border-neutral-800 dark:bg-black">
           <div className="mb-2 flex items-center gap-2 text-rose-800 dark:text-rose-300">
             <ShieldAlert className="h-4.5 w-4.5" />
             <h2 className="text-sm font-bold">Limitaciones de la estimación</h2>

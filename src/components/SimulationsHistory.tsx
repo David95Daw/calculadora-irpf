@@ -99,7 +99,7 @@ export const SimulationsHistory: React.FC<SimulationsHistoryProps> = ({
       {/* Barra para guardar la simulación actual */}
       <form
         onSubmit={handleSaveSubmit}
-        className="flex flex-col gap-3 rounded-2xl border border-teal-200/80 bg-teal-50/50 p-4 sm:flex-row sm:items-center dark:border-teal-900/60 dark:bg-teal-950/20"
+        className="flex flex-col gap-3 rounded-2xl border border-teal-200/80 bg-teal-50/50 p-4 sm:flex-row sm:items-center dark:border-neutral-800 dark:bg-black"
       >
         <div className="flex-1">
           <label
@@ -115,7 +115,7 @@ export const SimulationsHistory: React.FC<SimulationsHistoryProps> = ({
             value={nameDraft}
             onChange={(e) => setNameDraft(e.target.value)}
             placeholder={`Ej.: Oferta ${currentResult.annualIrpf.regionName} ${Math.round(currentResult.grossAnnual / 1000)}k €`}
-            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            className="w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-medium text-slate-900 placeholder:text-slate-400 focus:border-teal-500 focus:outline-none dark:border-neutral-800 dark:bg-neutral-950 dark:text-white"
           />
         </div>
         <button
@@ -129,7 +129,7 @@ export const SimulationsHistory: React.FC<SimulationsHistoryProps> = ({
 
       {/* Lista de simulaciones guardadas */}
       {simulations.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-700 dark:bg-slate-900/50">
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-neutral-800 dark:bg-black">
           <BookmarkCheck className="mx-auto h-10 w-10 text-slate-300 dark:text-slate-600" />
           <h2 className="mt-3 text-sm font-bold text-slate-800 dark:text-slate-200">
             Aún no tienes simulaciones guardadas
@@ -167,8 +167,8 @@ export const SimulationsHistory: React.FC<SimulationsHistoryProps> = ({
                   key={sim.id}
                   className={`rounded-2xl border p-4 transition ${
                     checked
-                      ? 'border-teal-500 bg-teal-50/40 dark:border-teal-500 dark:bg-teal-950/20'
-                      : 'border-slate-200/90 bg-white dark:border-slate-800 dark:bg-slate-900/80'
+                      ? 'border-teal-500 bg-teal-50/40 dark:border-teal-500 dark:bg-neutral-950'
+                      : 'border-slate-200/90 bg-white dark:border-neutral-800 dark:bg-black'
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
@@ -197,7 +197,7 @@ export const SimulationsHistory: React.FC<SimulationsHistoryProps> = ({
                         type="button"
                         onClick={() => onLoadSimulation(sim)}
                         title="Cargar en la calculadora"
-                        className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:bg-teal-600 hover:text-white dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-teal-600"
+                        className="inline-flex items-center gap-1 rounded-lg bg-slate-100 px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:bg-teal-600 hover:text-white dark:bg-neutral-900 dark:text-neutral-200 dark:hover:bg-teal-600"
                       >
                         Cargar
                         <ArrowUpRight className="h-3 w-3" />
@@ -245,7 +245,7 @@ export const SimulationsHistory: React.FC<SimulationsHistoryProps> = ({
 
       {/* TABLA COMPARATIVA DE SIMULACIONES SELECCIONADAS */}
       {comparedResults.length >= 2 && (
-        <div className="animate-fade-up rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900/80">
+        <div className="animate-fade-up rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs dark:border-neutral-800 dark:bg-black">
           <div className="mb-4 flex items-center gap-2">
             <GitCompareArrows className="h-4.5 w-4.5 text-teal-600 dark:text-teal-400" />
             <h2 className="text-sm font-bold text-slate-900 dark:text-white">
