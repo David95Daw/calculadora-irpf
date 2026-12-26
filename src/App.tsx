@@ -48,13 +48,16 @@ export default function App() {
   const fiscalYears = useMemo(() => getAvailableFiscalYears(), []);
   const result = useMemo(() => calculateSalary(input), [input]);
 
-  // Aplicar tema claro/oscuro al documento raíz
+  // Aplicar tema claro / oscuro OLED al documento raíz
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
+    const isDark = theme === 'dark';
+    root.classList.toggle('dark', isDark);
+    root.style.colorScheme = isDark ? 'dark' : 'light';
+    root.dataset.theme = theme;
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', isDark ? '#000000' : '#f8fafc');
     }
     saveTheme(theme);
   }, [theme]);
@@ -181,20 +184,20 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-black dark:text-neutral-100">
       {/* SIDEBAR ESCRITORIO */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200/80 bg-white dark:border-slate-800/90 dark:bg-slate-900/95 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200/80 bg-white dark:border-neutral-800 dark:bg-black lg:flex">
         {/* Marca */}
-        <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-5 dark:border-slate-800">
+        <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-5 dark:border-neutral-800">
           <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-teal-600 to-sky-500 text-lg font-extrabold text-white shadow-md shadow-teal-600/20">
             €
           </div>
           <div>
             <div className="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">
-              NóminaClara
+              Calculadora IRPF
             </div>
-            <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              IRPF y Salario Neto · España
+            <div className="text-[11px] font-medium text-slate-500 dark:text-neutral-400">
+              Salario Neto · España
             </div>
           </div>
         </div>
@@ -210,8 +213,8 @@ export default function App() {
                 onClick={() => setActiveTab(item.id)}
                 className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-all ${
                   active
-                    ? 'bg-teal-50 text-teal-800 shadow-2xs dark:bg-teal-950/70 dark:text-teal-300'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-white'
+                    ? 'bg-teal-50 text-teal-800 shadow-2xs dark:bg-neutral-900 dark:text-teal-400 dark:ring-1 dark:ring-teal-500/30'
+                    : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-neutral-400 dark:hover:bg-neutral-900 dark:hover:text-white'
                 }`}
               >
                 <span className="flex items-center gap-2.5">
@@ -229,20 +232,20 @@ export default function App() {
         </nav>
 
         {/* Tarjeta resumen rápido en sidebar */}
-        <div className="m-3 space-y-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/90 p-3.5 dark:border-slate-800 dark:bg-slate-950/70">
-          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+        <div className="m-3 space-y-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/90 p-3.5 dark:border-neutral-800 dark:bg-black">
+          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-neutral-400">
             <span>Neto / paga ({input.numberOfPayments})</span>
-            <span className="font-numeric font-bold text-teal-600 dark:text-teal-400">
+            <span className="font-numeric font-bold text-teal-600 dark:text-emerald-400">
               {formatEur(result.netPerPayment)}
             </span>
           </div>
-          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-[11px] text-slate-500 dark:text-neutral-400">
             <span>Retención IRPF</span>
             <span className="font-numeric font-bold text-sky-600 dark:text-sky-400">
               {formatPct(result.withholding.withholdingRate)}
             </span>
           </div>
-          <div className="flex items-center gap-1.5 border-t border-slate-200/70 pt-2 text-[10px] font-medium text-slate-400 dark:border-slate-800">
+          <div className="flex items-center gap-1.5 border-t border-slate-200/70 pt-2 text-[10px] font-medium text-slate-400 dark:border-neutral-800 dark:text-neutral-500">
             <Lock className="h-3 w-3 shrink-0 text-emerald-500" />
             <span>100 % local · Privacidad total</span>
           </div>
@@ -252,7 +255,7 @@ export default function App() {
       {/* CONTENIDO PRINCIPAL */}
       <div className="flex min-h-screen flex-col lg:pl-64">
         {/* TOPBAR */}
-        <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-900/85">
+        <header className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-neutral-800 dark:bg-black/95">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
             {/* Logo en móvil / Título de vista en escritorio */}
             <div className="flex items-center gap-2.5">
@@ -261,9 +264,9 @@ export default function App() {
               </div>
               <div>
                 <p className="text-sm font-extrabold text-slate-900 dark:text-white lg:hidden">
-                  NóminaClara
+                  Calculadora IRPF
                 </p>
-                <p className="hidden text-xs font-semibold text-slate-500 dark:text-slate-400 lg:block">
+                <p className="hidden text-xs font-semibold text-slate-500 dark:text-neutral-400 lg:block">
                   Motor fiscal independiente · Normativa AEAT y Seguridad Social ({result.fiscalYear})
                 </p>
               </div>
@@ -273,7 +276,7 @@ export default function App() {
             <div className="flex items-center gap-2">
               {/* Selector rápido de ejercicio */}
               <div
-                className="hidden items-center gap-0.5 rounded-xl border border-slate-200 bg-slate-100/80 p-0.5 sm:flex dark:border-slate-700 dark:bg-slate-800"
+                className="hidden items-center gap-0.5 rounded-xl border border-slate-200 bg-slate-100/80 p-0.5 sm:flex dark:border-neutral-800 dark:bg-neutral-950"
                 aria-label="Selector rápido de ejercicio fiscal"
               >
                 {fiscalYears.map((fy) => (
@@ -283,8 +286,8 @@ export default function App() {
                     onClick={() => setInput((prev) => ({ ...prev, fiscalYear: fy.year }))}
                     className={`rounded-lg px-2.5 py-1 text-xs font-bold transition ${
                       input.fiscalYear === fy.year
-                        ? 'bg-white text-teal-700 shadow-2xs dark:bg-slate-900 dark:text-teal-300'
-                        : 'text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                        ? 'bg-white text-teal-700 shadow-2xs dark:bg-neutral-800 dark:text-teal-300'
+                        : 'text-slate-500 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-white'
                     }`}
                   >
                     {fy.year}
@@ -295,20 +298,47 @@ export default function App() {
               <button
                 type="button"
                 onClick={handleExportPdf}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-teal-400 hover:text-teal-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-teal-500"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-teal-400 hover:text-teal-700 dark:border-neutral-800 dark:bg-black dark:text-neutral-200 dark:hover:border-teal-500"
               >
                 <FileDown className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">Exportar PDF</span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
-                aria-label={theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
-                className="flex h-8.5 w-8.5 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-amber-300 dark:hover:bg-slate-700"
+              {/* Selector claro / oscuro OLED */}
+              <div
+                role="group"
+                aria-label="Modo de color"
+                className="flex items-center rounded-xl border border-slate-200 bg-slate-100/80 p-0.5 dark:border-neutral-800 dark:bg-neutral-950"
               >
-                {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setTheme('light')}
+                  aria-label="Activar modo claro"
+                  aria-pressed={theme === 'light'}
+                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                    theme === 'light'
+                      ? 'bg-white text-amber-600 shadow-2xs'
+                      : 'text-neutral-400 hover:text-white'
+                  }`}
+                >
+                  <Sun className="h-3.5 w-3.5" />
+                  <span className="hidden md:inline">Claro</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTheme('dark')}
+                  aria-label="Activar modo oscuro OLED"
+                  aria-pressed={theme === 'dark'}
+                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                    theme === 'dark'
+                      ? 'bg-black text-teal-400 ring-1 ring-neutral-700'
+                      : 'text-slate-500 hover:text-slate-900'
+                  }`}
+                >
+                  <Moon className="h-3.5 w-3.5" />
+                  <span className="hidden md:inline">Oscuro</span>
+                </button>
+              </div>
             </div>
           </div>
         </header>
@@ -372,7 +402,7 @@ export default function App() {
       {/* NAVEGACIÓN INFERIOR MÓVIL / TABLET */}
       <nav
         aria-label="Navegación móvil"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/90 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-900/95 lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/90 bg-white/95 backdrop-blur-md dark:border-neutral-800 dark:bg-black/95 lg:hidden"
       >
         <div className="grid grid-cols-5">
           {navItems.map((item) => {
@@ -385,7 +415,7 @@ export default function App() {
                 className={`relative flex flex-col items-center justify-center gap-0.5 py-2.5 text-[10px] font-semibold transition ${
                   active
                     ? 'text-teal-600 dark:text-teal-400'
-                    : 'text-slate-500 dark:text-slate-400'
+                    : 'text-slate-500 dark:text-neutral-500'
                 }`}
               >
                 {item.icon}
@@ -406,7 +436,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className="animate-fade-up fixed bottom-20 right-4 z-50 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-xl dark:border-slate-600 dark:bg-slate-800 lg:bottom-6"
+          className="animate-fade-up fixed bottom-20 right-4 z-50 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white shadow-xl dark:border-neutral-700 dark:bg-neutral-950 lg:bottom-6"
         >
           {toast}
         </div>
