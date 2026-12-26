@@ -1,0 +1,589 @@
+{
+  "year": 2026,
+  "label": "Ejercicio fiscal 2026",
+  "status": "oficial",
+  "statusNote": "Normativa oficial vigente (Orden PJC/297/2026, LIRPF/RIRPF 2026, DA 61ª actualizada a 590,89 € y escalas autonómicas y forales 2026).",
+  "lastUpdated": "2026-12-26",
+  "smiAnnual": 17094,
+  "sources": [
+    {
+      "name": "Agencia Tributaria (AEAT) — LIRPF y RIRPF 2026",
+      "reference": "Ley 35/2006 (DA 61ª actualizada para SMI 2026: 590,89 €) y RD 439/2007 (arts. 80-87)",
+      "url": "https://sede.agenciatributaria.gob.es/Sede/irpf.html"
+    },
+    {
+      "name": "Seguridad Social — Orden de cotización 2026",
+      "reference": "Orden PJC/297/2026 y DT 42ª LGSS (MEI 0,90 % y Cuota de solidaridad 2026)",
+      "url": "https://www.seg-social.es/wps/portal/wss/internet/Trabajadores/CotizacionRecaudacionTrabajadores"
+    },
+    {
+      "name": "Haciendas Forales — País Vasco y Navarra 2026",
+      "reference": "Deflactación País Vasco 2026 (minoración 1.615 €) y Ley Foral 17/2025 + DF 148/2025 Navarra (BON 31/12/2025)",
+      "url": "https://www.navarra.es/es/hacienda"
+    }
+  ],
+  "notes": [
+    "SMI 2026 fijado en 17.094 € brutos anuales (1.221 €/mes en 14 pagas).",
+    "Deducción DA 61ª LIRPF en 2026: hasta 590,89 € para rendimientos íntegros del trabajo ≤ 17.094 €, decreciente al 0,20 hasta 20.048,45 € (aplicable en la declaración anual de la Renta).",
+    "MEI 2026: 0,90 % total (0,15 % trabajador / 0,75 % empresa).",
+    "Cuota adicional de solidaridad 2026 sobre excesos de la base máxima de 5.101,20 €/mes (61.214,40 €/año): trabajador 0,19 % / 0,21 % / 0,24 %.",
+    "Comunidad Valenciana aplica rebaja de tipos autonómicos en 2026 (8,80 % a 29,35 %), País Vasco deflacta sus 8 tramos y Navarra eleva su umbral exento a 17.000 €."
+  ],
+  "socialSecurity": {
+    "dailyDaysPerYear": 365,
+    "workerRates": {
+      "contingenciasComunes": 0.047,
+      "desempleoIndefinido": 0.0155,
+      "desempleoTemporal": 0.016,
+      "formacionProfesional": 0.001,
+      "mei": 0.0015
+    },
+    "employerRates": {
+      "contingenciasComunes": 0.236,
+      "desempleoIndefinido": 0.055,
+      "desempleoTemporal": 0.067,
+      "formacionProfesional": 0.006,
+      "fogasa": 0.002,
+      "mei": 0.0075
+    },
+    "unemployedRates": {
+      "contingenciasComunes": 0.047,
+      "mei": 0.0015
+    },
+    "groups": [
+      { "id": 1, "name": "Ingenieros y licenciados", "period": "monthly", "minBase": 1989.30, "maxBase": 5101.20 },
+      { "id": 2, "name": "Ingenieros técnicos, peritos y ayudantes titulados", "period": "monthly", "minBase": 1649.70, "maxBase": 5101.20 },
+      { "id": 3, "name": "Jefes administrativos y de taller", "period": "monthly", "minBase": 1435.20, "maxBase": 5101.20 },
+      { "id": 4, "name": "Ayudantes no titulados", "period": "monthly", "minBase": 1424.40, "maxBase": 5101.20 },
+      { "id": 5, "name": "Oficiales administrativos", "period": "monthly", "minBase": 1424.40, "maxBase": 5101.20 },
+      { "id": 6, "name": "Subalternos", "period": "monthly", "minBase": 1424.40, "maxBase": 5101.20 },
+      { "id": 7, "name": "Auxiliares administrativos", "period": "monthly", "minBase": 1424.40, "maxBase": 5101.20 },
+      { "id": 8, "name": "Oficiales de primera y segunda", "period": "daily", "minBase": 47.48, "maxBase": 170.04 },
+      { "id": 9, "name": "Oficiales de tercera y especialistas", "period": "daily", "minBase": 47.48, "maxBase": 170.04 },
+      { "id": 10, "name": "Peones", "period": "daily", "minBase": 47.48, "maxBase": 170.04 },
+      { "id": 11, "name": "Trabajadores menores de dieciocho años, cualquiera", "period": "daily", "minBase": 47.48, "maxBase": 170.04 }
+    ],
+    "solidarity": {
+      "enabled": true,
+      "brackets": [
+        { "minExcessRatio": 0, "maxExcessRatio": 0.10, "workerRate": 0.0019, "employerRate": 0.0096, "totalRate": 0.0115 },
+        { "minExcessRatio": 0.10, "maxExcessRatio": 0.50, "workerRate": 0.0021, "employerRate": 0.0104, "totalRate": 0.0125 },
+        { "minExcessRatio": 0.50, "maxExcessRatio": null, "workerRate": 0.0024, "employerRate": 0.0122, "totalRate": 0.0146 }
+      ]
+    }
+  },
+  "irpf": {
+    "declarationThresholds": {
+      "singlePayerCommon": 22000,
+      "multiPayerCommon": 15876
+    },
+    "deductibleExpenses": {
+      "general": 2000,
+      "geographicMobility": 2000,
+      "activeDisability33to64": 3500,
+      "activeDisability65PlusOrMobility": 7750
+    },
+    "workIncomeReduction": {
+      "tier1Limit": 14852,
+      "tier1Amount": 7302,
+      "tier2Limit": 17673.52,
+      "tier2Slope": 1.75,
+      "tier3Limit": 19747.50,
+      "tier3Base": 2364.34,
+      "tier3Slope": 1.14
+    },
+    "smiDeduction": {
+      "enabled": true,
+      "applyInWithholding": false,
+      "maxAmount": 590.89,
+      "fullThreshold": 17094,
+      "phaseOutEnd": 20048.45,
+      "slope": 0.2,
+      "legalRef": "Disposición Adicional 61ª LIRPF (ejercicio 2026)"
+    },
+    "withholding": {
+      "scale": [
+        { "from": 0, "to": 12450, "rate": 0.19 },
+        { "from": 12450, "to": 20200, "rate": 0.24 },
+        { "from": 20200, "to": 35200, "rate": 0.30 },
+        { "from": 35200, "to": 60000, "rate": 0.37 },
+        { "from": 60000, "to": 300000, "rate": 0.45 },
+        { "from": 300000, "to": null, "rate": 0.47 }
+      ],
+      "exclusionLimitsArt81": {
+        "situacion_1": [0, 17644, 18694],
+        "situacion_2": [17197, 18130, 19262],
+        "situacion_3": [15876, 16342, 16867]
+      },
+      "exclusionIncrementsArt81": {
+        "pensionista": 600,
+        "desempleado": 1200
+      },
+      "moreThanTwoChildrenReductionArt83": 600,
+      "jumpErrorLimitArt85": {
+        "maxGrossThreshold": 35200,
+        "marginalCapRate": 0.43
+      },
+      "minimumRates": {
+        "temporal_menos_1_anio": 0.02,
+        "practicas_formacion": 0.02,
+        "relacion_especial": 0.15
+      },
+      "maxRate": 0.47,
+      "ceutaMelillaReduction": 0.60
+    },
+    "stateScale": [
+      { "from": 0, "to": 12450, "rate": 0.095 },
+      { "from": 12450, "to": 20200, "rate": 0.12 },
+      { "from": 20200, "to": 35200, "rate": 0.15 },
+      { "from": 35200, "to": 60000, "rate": 0.185 },
+      { "from": 60000, "to": 300000, "rate": 0.225 },
+      { "from": 300000, "to": null, "rate": 0.245 }
+    ],
+    "stateMinimums": {
+      "taxpayer": 5550,
+      "age65Plus": 1150,
+      "age75PlusExtra": 1400,
+      "descendants": [2400, 2700, 4000, 4500],
+      "descendantUnder3": 2800,
+      "ascendant65Plus": 1150,
+      "ascendant75PlusExtra": 1400,
+      "disability33to64": 3000,
+      "disability65Plus": 9000,
+      "disabilityAssistance": 3000
+    },
+    "regions": {
+      "andalucia": {
+        "id": "andalucia",
+        "name": "Andalucía",
+        "regime": "comun",
+        "legalReference": "Ley 5/2021 de Tributos Cedidos de Andalucía (vigente 2026)",
+        "particularities": "Escala autonómica de 5 tramos (9,50 % a 22,50 %) y mínimos personales, familiares y por discapacidad incrementados en ~4,3 %.",
+        "scale": [
+          { "from": 0, "to": 13000, "rate": 0.095 },
+          { "from": 13000, "to": 21100, "rate": 0.12 },
+          { "from": 21100, "to": 35200, "rate": 0.15 },
+          { "from": 35200, "to": 60000, "rate": 0.185 },
+          { "from": 60000, "to": null, "rate": 0.225 }
+        ],
+        "minimumsOverride": {
+          "taxpayer": 5790,
+          "age65Plus": 1200,
+          "age75PlusExtra": 1460,
+          "descendants": [2510, 2820, 4170, 4700],
+          "descendantUnder3": 2920,
+          "ascendant65Plus": 1200,
+          "ascendant75PlusExtra": 1460,
+          "disability33to64": 3130,
+          "disability65Plus": 9390,
+          "disabilityAssistance": 3130
+        }
+      },
+      "aragon": {
+        "id": "aragon",
+        "name": "Aragón",
+        "regime": "comun",
+        "legalReference": "DL 1/2005 de Tributos Cedidos de Aragón (vigente 2026)",
+        "particularities": "Escala autonómica de 9 tramos (9,50 % a 25,50 %) con primeros tramos deflactados.",
+        "scale": [
+          { "from": 0, "to": 13072.50, "rate": 0.095 },
+          { "from": 13072.50, "to": 21210, "rate": 0.12 },
+          { "from": 21210, "to": 36960, "rate": 0.15 },
+          { "from": 36960, "to": 52500, "rate": 0.185 },
+          { "from": 52500, "to": 60000, "rate": 0.205 },
+          { "from": 60000, "to": 80000, "rate": 0.23 },
+          { "from": 80000, "to": 90000, "rate": 0.24 },
+          { "from": 90000, "to": 130000, "rate": 0.25 },
+          { "from": 130000, "to": null, "rate": 0.255 }
+        ]
+      },
+      "asturias": {
+        "id": "asturias",
+        "name": "Asturias",
+        "regime": "comun",
+        "legalReference": "DL 2/2014 de Tributos Cedidos del Principado de Asturias (vigente 2026)",
+        "particularities": "Escala autonómica de 8 tramos con tipo inicial del 9,00 % y marginal máximo del 26,00 %.",
+        "scale": [
+          { "from": 0, "to": 12450, "rate": 0.09 },
+          { "from": 12450, "to": 17707.20, "rate": 0.12 },
+          { "from": 17707.20, "to": 33007.20, "rate": 0.14 },
+          { "from": 33007.20, "to": 53407.20, "rate": 0.192 },
+          { "from": 53407.20, "to": 70000, "rate": 0.215 },
+          { "from": 70000, "to": 90000, "rate": 0.225 },
+          { "from": 90000, "to": 175000, "rate": 0.25 },
+          { "from": 175000, "to": null, "rate": 0.26 }
+        ]
+      },
+      "baleares": {
+        "id": "baleares",
+        "name": "Baleares",
+        "regime": "comun",
+        "legalReference": "DL 1/2014 de Tributos Cedidos de las Illes Balears (vigente 2026)",
+        "particularities": "Escala autonómica de 9 tramos (9,00 % a 24,75 %) y mínimos autonómicos incrementados hasta el 10 % (contribuyente 6.105 €, discapacidad 3.300 €/9.900 €).",
+        "scale": [
+          { "from": 0, "to": 10000, "rate": 0.09 },
+          { "from": 10000, "to": 18000, "rate": 0.1125 },
+          { "from": 18000, "to": 30000, "rate": 0.1425 },
+          { "from": 30000, "to": 48000, "rate": 0.175 },
+          { "from": 48000, "to": 70000, "rate": 0.19 },
+          { "from": 70000, "to": 90000, "rate": 0.2175 },
+          { "from": 90000, "to": 120000, "rate": 0.2275 },
+          { "from": 120000, "to": 175000, "rate": 0.2375 },
+          { "from": 175000, "to": null, "rate": 0.2475 }
+        ],
+        "minimumsOverride": {
+          "taxpayer": 6105,
+          "age65Plus": 1265,
+          "age75PlusExtra": 1540,
+          "descendants": [2400, 2970, 4400, 4950],
+          "descendantUnder3": 2800,
+          "ascendant65Plus": 1265,
+          "ascendant75PlusExtra": 1540,
+          "disability33to64": 3300,
+          "disability65Plus": 9900,
+          "disabilityAssistance": 3300
+        }
+      },
+      "canarias": {
+        "id": "canarias",
+        "name": "Canarias",
+        "regime": "comun",
+        "legalReference": "DL 1/2009 de Tributos Cedidos de Canarias (vigente 2026)",
+        "particularities": "Escala autonómica de 7 tramos (9,00 % a 26,00 %) con tramos y mínimos autonómicos adaptados (+1 %).",
+        "scale": [
+          { "from": 0, "to": 13748, "rate": 0.09 },
+          { "from": 13748, "to": 19422, "rate": 0.115 },
+          { "from": 19422, "to": 35924, "rate": 0.14 },
+          { "from": 35924, "to": 57566, "rate": 0.185 },
+          { "from": 57566, "to": 93268, "rate": 0.235 },
+          { "from": 93268, "to": 123745, "rate": 0.25 },
+          { "from": 123745, "to": null, "rate": 0.26 }
+        ],
+        "minimumsOverride": {
+          "taxpayer": 5606,
+          "age65Plus": 1162,
+          "age75PlusExtra": 1414,
+          "descendants": [2424, 2727, 4040, 4545],
+          "descendantUnder3": 2828,
+          "ascendant65Plus": 1162,
+          "ascendant75PlusExtra": 1414,
+          "disability33to64": 3030,
+          "disability65Plus": 9090,
+          "disabilityAssistance": 3030
+        }
+      },
+      "cantabria": {
+        "id": "cantabria",
+        "name": "Cantabria",
+        "regime": "comun",
+        "legalReference": "DL 62/2008 de Tributos Cedidos de Cantabria (vigente 2026)",
+        "particularities": "Escala autonómica de 6 tramos con tipo inicial del 8,50 % hasta 13.000 € y marginal máximo del 24,50 %.",
+        "scale": [
+          { "from": 0, "to": 13000, "rate": 0.085 },
+          { "from": 13000, "to": 21000, "rate": 0.11 },
+          { "from": 21000, "to": 35200, "rate": 0.145 },
+          { "from": 35200, "to": 60000, "rate": 0.19 },
+          { "from": 60000, "to": 90000, "rate": 0.23 },
+          { "from": 90000, "to": null, "rate": 0.245 }
+        ]
+      },
+      "castilla_y_leon": {
+        "id": "castilla_y_leon",
+        "name": "Castilla y León",
+        "regime": "comun",
+        "legalReference": "DL 1/2013 de Tributos Cedidos de Castilla y León (vigente 2026)",
+        "particularities": "Escala autonómica de 5 tramos con tipos competitivos del 9,00 % al 21,50 %.",
+        "scale": [
+          { "from": 0, "to": 12450, "rate": 0.09 },
+          { "from": 12450, "to": 20200, "rate": 0.12 },
+          { "from": 20200, "to": 35200, "rate": 0.14 },
+          { "from": 35200, "to": 60000, "rate": 0.18 },
+          { "from": 60000, "to": null, "rate": 0.215 }
+        ]
+      },
+      "castilla_la_mancha": {
+        "id": "castilla_la_mancha",
+        "name": "Castilla-La Mancha",
+        "regime": "comun",
+        "legalReference": "Ley 8/2013 de Medidas Tributarias de Castilla-La Mancha (vigente 2026)",
+        "particularities": "Escala autonómica alineada con la escala general de referencia (9,50 % a 22,50 %).",
+        "scale": [
+          { "from": 0, "to": 12450, "rate": 0.095 },
+          { "from": 12450, "to": 20200, "rate": 0.12 },
+          { "from": 20200, "to": 35200, "rate": 0.15 },
+          { "from": 35200, "to": 60000, "rate": 0.185 },
+          { "from": 60000, "to": null, "rate": 0.225 }
+        ]
+      },
+      "cataluna": {
+        "id": "cataluna",
+        "name": "Cataluña",
+        "regime": "comun",
+        "legalReference": "Decreto Ley 5/2025 y DL 1/2024 Codi Tributari de Catalunya (vigente 2026)",
+        "particularities": "Escala autonómica de 8 tramos con tipo inicial del 9,50 % hasta 12.500 € y marginal máximo del 25,50 % a partir de 175.000 €.",
+        "scale": [
+          { "from": 0, "to": 12500, "rate": 0.095 },
+          { "from": 12500, "to": 22000, "rate": 0.125 },
+          { "from": 22000, "to": 33000, "rate": 0.16 },
+          { "from": 33000, "to": 53000, "rate": 0.19 },
+          { "from": 53000, "to": 90000, "rate": 0.215 },
+          { "from": 90000, "to": 120000, "rate": 0.235 },
+          { "from": 120000, "to": 175000, "rate": 0.245 },
+          { "from": 175000, "to": null, "rate": 0.255 }
+        ]
+      },
+      "comunidad_valenciana": {
+        "id": "comunidad_valenciana",
+        "name": "Comunidad Valenciana",
+        "regime": "comun",
+        "legalReference": "Ley 13/1997 de la Generalitat Valenciana (rebaja de tipos 2026)",
+        "particularities": "Rebaja autonómica 2026 en sus 11 tramos (8,80 % a 29,35 %) y mínimos personales/familiares incrementados un 10 % (contribuyente 6.105 €).",
+        "scale": [
+          { "from": 0, "to": 12000, "rate": 0.088 },
+          { "from": 12000, "to": 22000, "rate": 0.117 },
+          { "from": 22000, "to": 32000, "rate": 0.146 },
+          { "from": 32000, "to": 42000, "rate": 0.17 },
+          { "from": 42000, "to": 52000, "rate": 0.194 },
+          { "from": 52000, "to": 62000, "rate": 0.219 },
+          { "from": 62000, "to": 72000, "rate": 0.244 },
+          { "from": 72000, "to": 100000, "rate": 0.261 },
+          { "from": 100000, "to": 150000, "rate": 0.2735 },
+          { "from": 150000, "to": 200000, "rate": 0.2835 },
+          { "from": 200000, "to": null, "rate": 0.2935 }
+        ],
+        "minimumsOverride": {
+          "taxpayer": 6105,
+          "age65Plus": 1265,
+          "age75PlusExtra": 1540,
+          "descendants": [2640, 2970, 4400, 4950],
+          "descendantUnder3": 3080,
+          "ascendant65Plus": 1265,
+          "ascendant75PlusExtra": 1540,
+          "disability33to64": 3300,
+          "disability65Plus": 9900,
+          "disabilityAssistance": 3300
+        }
+      },
+      "extremadura": {
+        "id": "extremadura",
+        "name": "Extremadura",
+        "regime": "comun",
+        "legalReference": "DL 1/2018 de Tributos Cedidos de Extremadura (vigente 2026)",
+        "particularities": "Escala de 9 tramos con tipos iniciales reducidos (7,75 % y 9,75 % hasta 20.200 €) y marginal máximo del 25,00 %.",
+        "scale": [
+          { "from": 0, "to": 12450, "rate": 0.0775 },
+          { "from": 12450, "to": 20200, "rate": 0.0975 },
+          { "from": 20200, "to": 24200, "rate": 0.16 },
+          { "from": 24200, "to": 35200, "rate": 0.175 },
+          { "from": 35200, "to": 60000, "rate": 0.21 },
+          { "from": 60000, "to": 80200, "rate": 0.235 },
+          { "from": 80200, "to": 99200, "rate": 0.24 },
+          { "from": 99200, "to": 120200, "rate": 0.245 },
+          { "from": 120200, "to": null, "rate": 0.25 }
+        ]
+      },
+      "galicia": {
+        "id": "galicia",
+        "name": "Galicia",
+        "regime": "comun",
+        "legalReference": "DL 1/2011 de Tributos Cedidos de Galicia (vigente 2026)",
+        "particularities": "Escala autonómica de 5 tramos (9,00 % a 22,50 %) con primeros tramos y mínimos personales/familiares deflactados (~4,3 %).",
+        "scale": [
+          { "from": 0, "to": 12985.35, "rate": 0.09 },
+          { "from": 12985.35, "to": 21068.60, "rate": 0.1165 },
+          { "from": 21068.60, "to": 35200, "rate": 0.149 },
+          { "from": 35200, "to": 60000, "rate": 0.184 },
+          { "from": 60000, "to": null, "rate": 0.225 }
+        ],
+        "minimumsOverride": {
+          "taxpayer": 5789,
+          "age65Plus": 1199,
+          "age75PlusExtra": 1460,
+          "descendants": [2503, 2816, 4172, 4694],
+          "descendantUnder3": 2920,
+          "ascendant65Plus": 1199,
+          "ascendant75PlusExtra": 1460,
+          "disability33to64": 3129,
+          "disability65Plus": 9387,
+          "disabilityAssistance": 3129
+        }
+      },
+      "la_rioja": {
+        "id": "la_rioja",
+        "name": "La Rioja",
+        "regime": "comun",
+        "legalReference": "Ley 10/2017 de Tributos Cedidos de La Rioja (vigente 2026)",
+        "particularities": "Escala de 8 tramos con tipo mínimo autonómico del 8,00 % y máximo del 27,00 % a partir de 120.000 €.",
+        "scale": [
+          { "from": 0, "to": 12450, "rate": 0.08 },
+          { "from": 12450, "to": 20200, "rate": 0.106 },
+          { "from": 20200, "to": 35200, "rate": 0.136 },
+          { "from": 35200, "to": 40000, "rate": 0.178 },
+          { "from": 40000, "to": 50000, "rate": 0.183 },
+          { "from": 50000, "to": 60000, "rate": 0.19 },
+          { "from": 60000, "to": 120000, "rate": 0.245 },
+          { "from": 120000, "to": null, "rate": 0.27 }
+        ]
+      },
+      "madrid": {
+        "id": "madrid",
+        "name": "Comunidad de Madrid",
+        "regime": "comun",
+        "legalReference": "DL 1/2010 de Tributos Cedidos de la Comunidad de Madrid (vigente 2026)",
+        "particularities": "Escala autonómica más baja en rentas medias-altas (8,50 % a 20,50 %) y mínimos autonómicos deflactados (contribuyente 5.956 €).",
+        "scale": [
+          { "from": 0, "to": 13362.22, "rate": 0.085 },
+          { "from": 13362.22, "to": 19004.63, "rate": 0.107 },
+          { "from": 19004.63, "to": 35425.68, "rate": 0.128 },
+          { "from": 35425.68, "to": 57320.40, "rate": 0.174 },
+          { "from": 57320.40, "to": null, "rate": 0.205 }
+        ],
+        "minimumsOverride": {
+          "taxpayer": 5956,
+          "age65Plus": 1235,
+          "age75PlusExtra": 1502,
+          "descendants": [2576, 2898, 4400, 4950],
+          "descendantUnder3": 3005,
+          "ascendant65Plus": 1235,
+          "ascendant75PlusExtra": 1502,
+          "disability33to64": 3220,
+          "disability65Plus": 9659,
+          "disabilityAssistance": 3220
+        }
+      },
+      "murcia": {
+        "id": "murcia",
+        "name": "Región de Murcia",
+        "regime": "comun",
+        "legalReference": "DL 1/2010 de Tributos Cedidos de la Región de Murcia (vigente 2026)",
+        "particularities": "Escala de 5 tramos (9,50 % a 22,50 %) con tipos intermedios reducidos (11,20 %, 13,30 % y 17,90 %).",
+        "scale": [
+          { "from": 0, "to": 12450, "rate": 0.095 },
+          { "from": 12450, "to": 20200, "rate": 0.112 },
+          { "from": 20200, "to": 34000, "rate": 0.133 },
+          { "from": 34000, "to": 60000, "rate": 0.179 },
+          { "from": 60000, "to": null, "rate": 0.225 }
+        ]
+      },
+      "ceuta": {
+        "id": "ceuta",
+        "name": "Ceuta",
+        "regime": "ceuta_melilla",
+        "legalReference": "Art. 68.4 LIRPF y art. 86.2 RIRPF (Deducción y reducción del 60 %)",
+        "particularities": "Deducción del 60 % en la cuota íntegra por rentas obtenidas en Ceuta (art. 68.4 LIRPF) y reducción directa del 60 % en las retenciones de nómina.",
+        "scale": [
+          { "from": 0, "to": 12450, "rate": 0.095 },
+          { "from": 12450, "to": 20200, "rate": 0.12 },
+          { "from": 20200, "to": 35200, "rate": 0.15 },
+          { "from": 35200, "to": 60000, "rate": 0.185 },
+          { "from": 60000, "to": null, "rate": 0.225 }
+        ],
+        "quotaDeductionRate": 0.60,
+        "withholdingReductionRate": 0.60
+      },
+      "melilla": {
+        "id": "melilla",
+        "name": "Melilla",
+        "regime": "ceuta_melilla",
+        "legalReference": "Art. 68.4 LIRPF y art. 86.2 RIRPF (Deducción y reducción del 60 %)",
+        "particularities": "Deducción del 60 % en la cuota íntegra por rentas obtenidas en Melilla (art. 68.4 LIRPF) y reducción directa del 60 % en las retenciones de nómina.",
+        "scale": [
+          { "from": 0, "to": 12450, "rate": 0.095 },
+          { "from": 12450, "to": 20200, "rate": 0.12 },
+          { "from": 20200, "to": 35200, "rate": 0.15 },
+          { "from": 35200, "to": 60000, "rate": 0.185 },
+          { "from": 60000, "to": null, "rate": 0.225 }
+        ],
+        "quotaDeductionRate": 0.60,
+        "withholdingReductionRate": 0.60
+      },
+      "pais_vasco": {
+        "id": "pais_vasco",
+        "name": "País Vasco",
+        "regime": "foral_pais_vasco",
+        "legalReference": "Concierto Económico — Norma Foral IRPF 2026 (escala deflactada, ref. Bizkaia)",
+        "particularities": "Régimen Foral propio 2026: 8 tramos deflactados (23 % a 49 % desde 18.080 €), minoración de cuota elevada a 1.615 € y umbral exento de retención en 20.000 €. Puede haber ligeros matices entre Bizkaia, Gipuzkoa y Álava.",
+        "foralPaisVasco": {
+          "scale": [
+            { "from": 0, "to": 18080, "rate": 0.23 },
+            { "from": 18080, "to": 36160, "rate": 0.28 },
+            { "from": 36160, "to": 54240, "rate": 0.35 },
+            { "from": 54240, "to": 77450, "rate": 0.40 },
+            { "from": 77450, "to": 107260, "rate": 0.45 },
+            { "from": 107260, "to": 142960, "rate": 0.46 },
+            { "from": 142960, "to": 208390, "rate": 0.47 },
+            { "from": 208390, "to": null, "rate": 0.49 }
+          ],
+          "withholdingExemptLimit": 20000,
+          "declarationThreshold": 20000,
+          "quotaMinoracion": 1615,
+          "workBonus": {
+            "tier1Limit": 14800,
+            "tier1Amount": 8000,
+            "tier2Limit": 24000,
+            "tier2Slope": 0.56,
+            "generalAmount": 2848
+          },
+          "quotaDeductions": {
+            "age65Plus": 393,
+            "age75PlusTotal": 714,
+            "descendants": [682, 844, 1421, 1680, 2195],
+            "descendantUnder6": 394,
+            "ascendant65Plus": 313,
+            "disability33to64": 906,
+            "disability65Plus": 1294,
+            "disability65PlusDependence": 1552
+          }
+        }
+      },
+      "navarra": {
+        "id": "navarra",
+        "name": "Navarra",
+        "regime": "foral_navarra",
+        "legalReference": "Ley Foral 17/2025 y Decreto Foral 148/2025 (BON n.º 260 de 31/12/2025)",
+        "particularities": "Régimen Foral de Navarra 2026: 11 tramos (13 % a 52 %), umbral exento de retención elevado a 17.000 € (DF 148/2025) y deducción personal ampliada a 1.280 € para rentas hasta 17.500 €.",
+        "foralNavarra": {
+          "scale": [
+            { "from": 0, "to": 4458, "rate": 0.13 },
+            { "from": 4458, "to": 10030, "rate": 0.22 },
+            { "from": 10030, "to": 21175, "rate": 0.25 },
+            { "from": 21175, "to": 35663, "rate": 0.28 },
+            { "from": 35663, "to": 51266, "rate": 0.365 },
+            { "from": 51266, "to": 66869, "rate": 0.415 },
+            { "from": 66869, "to": 89159, "rate": 0.44 },
+            { "from": 89159, "to": 139310, "rate": 0.47 },
+            { "from": 139310, "to": 195034, "rate": 0.49 },
+            { "from": 195034, "to": 334344, "rate": 0.505 },
+            { "from": 334344, "to": null, "rate": 0.52 }
+          ],
+          "withholdingExemptLimit": 17000,
+          "withholdingMaxRate": 0.43,
+          "declarationThreshold": 17000,
+          "workReduction": {
+            "tier1Limit": 10500,
+            "tier1Amount": 2200,
+            "tier2Limit": 17500,
+            "tier2Base": 2200,
+            "tier2Slope": 0.1714,
+            "generalAmount": 1000
+          },
+          "quotaDeductions": {
+            "personalGeneral": 1084,
+            "personalLowIncome": 1280,
+            "lowIncomeFullLimit": 17500,
+            "lowIncomePhaseOutEnd": 30000,
+            "age65Plus": 264,
+            "age75PlusTotal": 585,
+            "descendants": [483, 512, 732, 850],
+            "descendantUnder3": 644,
+            "ascendant65Plus": 264,
+            "ascendant75PlusTotal": 585,
+            "disability33to64": 680,
+            "disability65Plus": 2040,
+            "disabilityAssistance": 680
+          }
+        }
+      }
+    }
+  }
+}
