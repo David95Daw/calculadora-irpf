@@ -7,7 +7,7 @@
       name="description"
       content="Calculadora profesional de IRPF, retenciones en nómina, cotizaciones a la Seguridad Social y salario neto en España según normativa oficial de la AEAT y la Seguridad Social."
     />
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#f8fafc" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,9 +15,32 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
-    <title>NóminaClara · Calculadora de IRPF y Salario Neto en España</title>
+    <title>Calculadora IRPF · Salario Neto y Retenciones en España</title>
+    <script>
+      (function () {
+        try {
+          var saved =
+            localStorage.getItem('calcirpf_theme_v1') ||
+            localStorage.getItem('nominaclara_theme_v1');
+          var isDark =
+            saved === 'dark' ||
+            (!saved &&
+              window.matchMedia &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            document.documentElement.style.colorScheme = 'dark';
+            var meta = document.querySelector('meta[name="theme-color"]');
+            if (meta) meta.setAttribute('content', '#000000');
+          } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.style.colorScheme = 'light';
+          }
+        } catch (e) {}
+      })();
+    </script>
   </head>
-  <body class="bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+  <body class="bg-slate-50 text-slate-900 antialiased dark:bg-black dark:text-neutral-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -1,4 +1,4 @@
-# NóminaClara — Calculadora de IRPF y Salario Neto en España
+# Calculadora IRPF — Salario Neto y Retenciones en España
 
 Aplicación web moderna, 100 % local y sin backend para calcular con rigor normativo las **retenciones de IRPF en nómina**, las **cotizaciones a la Seguridad Social**, el **salario neto** y la **estimación de la Declaración de la Renta anual** en España.
 
