@@ -1,9 +1,11 @@
 import { DEFAULT_CALCULATOR_INPUT, getAvailableFiscalYears } from '../engine';
 import type { CalculatorInput, SavedSimulation } from '../engine';
+import type { CryptoTransaction } from '../engine/crypto';
 
 const INPUT_STORAGE_KEY = 'calcirpf_last_input_v1';
 const SIMULATIONS_STORAGE_KEY = 'calcirpf_saved_simulations_v1';
 const THEME_STORAGE_KEY = 'calcirpf_theme_v1';
+const CRYPTO_TXS_STORAGE_KEY = 'calcirpf_crypto_txs_v1';
 const LEGACY_INPUT_KEY = 'nominaclara_last_input_v1';
 const LEGACY_SIMULATIONS_KEY = 'nominaclara_saved_simulations_v1';
 const LEGACY_THEME_KEY = 'nominaclara_theme_v1';
@@ -15,9 +17,6 @@ export function loadTheme(): ThemeMode {
     const saved =
       localStorage.getItem(THEME_STORAGE_KEY) || localStorage.getItem(LEGACY_THEME_KEY);
     if (saved === 'light' || saved === 'dark') return saved;
-    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
-      return 'dark';
-    }
   } catch {
     // Ignorar errores de acceso a localStorage en modo privado estricto
   }
@@ -86,6 +85,25 @@ export function loadSavedSimulations(): SavedSimulation[] {
 export function persistSavedSimulations(simulations: SavedSimulation[]): void {
   try {
     localStorage.setItem(SIMULATIONS_STORAGE_KEY, JSON.stringify(simulations));
+  } catch {
+    // noop
+  }
+}
+
+export function loadCryptoTransactions(): CryptoTransaction[] {
+  try {
+    const raw = localStorage.getItem(CRYPTO_TXS_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as CryptoTransaction[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function persistCryptoTransactions(txs: CryptoTransaction[]): void {
+  try {
+    localStorage.setItem(CRYPTO_TXS_STORAGE_KEY, JSON.stringify(txs));
   } catch {
     // noop
   }
