@@ -117,7 +117,7 @@ export const ResultsDashboard: React.FC<ResultsDashboardProps> = ({
 
         {/* Barra visual de distribución del salario bruto */}
         <div className="relative mt-6">
-          <div className="mb-2 flex items-center justify-between text-[11px] font-medium text-slate-600 dark:text-neutral-400">
+          <div className="mb-2 flex items-center justify-between gap-2 text-[11px] font-medium text-slate-600 dark:text-neutral-400">
             <span>Distribución del salario bruto ({formatEur(result.grossAnnual)})</span>
             <span className="font-numeric font-bold text-teal-700 dark:text-emerald-400">
               {formatPct(netShare, 1)} neto
