@@ -28,7 +28,11 @@ Preparada para compilarse y publicarse gratuitamente en **GitHub Pages** mediant
 - **Simulador de subidas salariales**: compara 2 a 5 salarios brutos mostrando diferencia bruta, diferencia neta anual y por paga, incremento de IRPF y Seguridad Social y **porcentaje real de aprovechamiento**.
 - **Historial y comparador en LocalStorage**: guarda múltiples simulaciones en el navegador, recárgalas o compáralas lado a lado (hasta 4 simultáneas).
 - **Exportación a PDF** generada localmente en el navegador con `jsPDF`.
-- **Modo claro y oscuro**, diseño responsive (ordenador, iPad y iPhone) y privacidad total (ningún dato personal sale del navegador).
+- **Agregador y Calculadora Fiscal de Criptomonedas (Bit2Me y Coinbase)**:
+  - Importación 100 % local de archivos **CSV**, **Excel (`.xlsx` / `.xls`)**, **PDF** y **Word (`.docx`)**, con detección automática de exchange, mapeo manual de columnas, deduplicación y copia de seguridad JSON.
+  - Cálculo oficial por **método FIFO global** (compras, ventas, permutas cripto-a-cripto como doble operación, staking/earn, airdrops/premios y transferencias internas neutras) + escala del ahorro (19 %–30 %), compensación de pérdidas (límite 25 % y arrastre 4 años), alerta de recompra en ±2 meses y control orientativo del Modelo 721.
+  - **Guía exacta para Renta WEB (Modelo 100)**: importes listos para copiar en **casillas 1800–1814** (transmisiones y permutas con trazabilidad FIFO lote a lote), **casilla 0027** (staking/earn) y **casilla 0304** (airdrops/premios), impacto combinado con tu nómina y exportación a **PDF fiscal cripto** y **Excel**.
+- **Modo claro y oscuro OLED (`#000000`)**, diseño responsive (ordenador, iPad y iPhone) y privacidad total (ningún dato personal sale del navegador).
 
 ---
 

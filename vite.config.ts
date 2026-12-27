@@ -19,6 +19,9 @@ export default defineConfig({
         manualChunks: {
           recharts: ['recharts'],
           pdf: ['jspdf', 'jspdf-autotable'],
+          xlsx: ['xlsx'],
+          pdfjs: ['pdfjs-dist'],
+          mammoth: ['mammoth'],
         },
       },
     },
