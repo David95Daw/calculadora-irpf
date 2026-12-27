@@ -140,6 +140,22 @@
       { "from": 60000, "to": 300000, "rate": 0.225 },
       { "from": 300000, "to": null, "rate": 0.245 }
     ],
+    "savingsScale": [
+      { "from": 0, "to": 6000, "rate": 0.19 },
+      { "from": 6000, "to": 50000, "rate": 0.21 },
+      { "from": 50000, "to": 200000, "rate": 0.23 },
+      { "from": 200000, "to": 300000, "rate": 0.27 },
+      { "from": 300000, "to": null, "rate": 0.30 }
+    ],
+    "cryptoRentaCasillas": {
+      "disposalsHeader": "1800",
+      "disposalsRange": "1800–1814",
+      "stakingCapitalMobiliario": "0027",
+      "airdropsBaseGeneral": "0304",
+      "modelo721Threshold": 50000,
+      "lossOffsetCapitalMobiliarioLimit": 0.25,
+      "lossCarryforwardYears": 4
+    },
     "stateMinimums": {
       "taxpayer": 5550,
       "age65Plus": 1150,
