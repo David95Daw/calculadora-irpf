@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   BarChart3,
+  Bitcoin,
   BookOpen,
   BookmarkCheck,
   Calculator,
@@ -17,8 +18,10 @@ import {
   type CalculatorInput,
   type SavedSimulation,
 } from './engine';
+import type { CryptoTransaction } from './engine/crypto';
 import { AnalyticsCharts } from './components/AnalyticsCharts';
 import { CalculatorForm } from './components/CalculatorForm';
+import { CryptoView } from './components/crypto/CryptoView';
 import { RegulationsView } from './components/RegulationsView';
 import { ResultsDashboard } from './components/ResultsDashboard';
 import { SalaryRaiseSimulator } from './components/SalaryRaiseSimulator';
@@ -26,38 +29,47 @@ import { SimulationsHistory } from './components/SimulationsHistory';
 import { formatEur, formatPct } from './utils/format';
 import { exportCalculationToPdf } from './utils/pdfExport';
 import {
+  loadCryptoTransactions,
   loadLastInput,
   loadSavedSimulations,
   loadTheme,
+  persistCryptoTransactions,
   persistSavedSimulations,
   saveLastInput,
   saveTheme,
   type ThemeMode,
 } from './utils/storage';
 
-type NavTab = 'calculator' | 'charts' | 'raises' | 'history' | 'regulations';
+type NavTab = 'calculator' | 'crypto' | 'charts' | 'raises' | 'history' | 'regulations';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<NavTab>('calculator');
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
   const [input, setInput] = useState<CalculatorInput>(() => loadLastInput());
   const [simulations, setSimulations] = useState<SavedSimulation[]>(() => loadSavedSimulations());
+  const [cryptoTransactions, setCryptoTransactions] = useState<CryptoTransaction[]>(() =>
+    loadCryptoTransactions(),
+  );
   const [highlightPulse, setHighlightPulse] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
   const fiscalYears = useMemo(() => getAvailableFiscalYears(), []);
   const result = useMemo(() => calculateSalary(input), [input]);
 
-  // Aplicar tema claro / oscuro OLED al documento raíz
+  // Aplicar tema claro ("only light" para evitar forzado oscuro en móviles) / oscuro OLED (#000000)
   useEffect(() => {
     const root = document.documentElement;
     const isDark = theme === 'dark';
     root.classList.toggle('dark', isDark);
-    root.style.colorScheme = isDark ? 'dark' : 'light';
+    root.style.colorScheme = isDark ? 'dark' : 'only light';
     root.dataset.theme = theme;
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
       metaTheme.setAttribute('content', isDark ? '#000000' : '#f8fafc');
+    }
+    const metaScheme = document.querySelector('meta[name="color-scheme"]');
+    if (metaScheme) {
+      metaScheme.setAttribute('content', isDark ? 'dark' : 'only light');
     }
     saveTheme(theme);
   }, [theme]);
@@ -71,6 +83,11 @@ export default function App() {
   useEffect(() => {
     persistSavedSimulations(simulations);
   }, [simulations]);
+
+  // Persistencia local de movimientos cripto
+  useEffect(() => {
+    persistCryptoTransactions(cryptoTransactions);
+  }, [cryptoTransactions]);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -155,6 +172,13 @@ export default function App() {
       label: 'Calculadora IRPF',
       shortLabel: 'Calcular',
       icon: <Calculator className="h-4.5 w-4.5" />,
+    },
+    {
+      id: 'crypto',
+      label: 'Criptomonedas',
+      shortLabel: 'Cripto',
+      icon: <Bitcoin className="h-4.5 w-4.5" />,
+      badge: cryptoTransactions.length > 0 ? cryptoTransactions.length : undefined,
     },
     {
       id: 'charts',
@@ -304,7 +328,7 @@ export default function App() {
                 <span className="hidden sm:inline">Exportar PDF</span>
               </button>
 
-              {/* Selector claro / oscuro OLED */}
+              {/* Selector claro / oscuro OLED (solo iconos sol y luna) */}
               <div
                 role="group"
                 aria-label="Modo de color"
@@ -314,29 +338,29 @@ export default function App() {
                   type="button"
                   onClick={() => setTheme('light')}
                   aria-label="Activar modo claro"
+                  title="Modo claro"
                   aria-pressed={theme === 'light'}
-                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                  className={`inline-flex h-7 w-8 items-center justify-center rounded-lg transition ${
                     theme === 'light'
-                      ? 'bg-white text-amber-600 shadow-2xs'
-                      : 'text-neutral-400 hover:text-white'
+                      ? 'bg-white text-amber-500 shadow-2xs'
+                      : 'text-neutral-500 hover:text-white'
                   }`}
                 >
-                  <Sun className="h-3.5 w-3.5" />
-                  <span className="hidden md:inline">Claro</span>
+                  <Sun className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
                   onClick={() => setTheme('dark')}
                   aria-label="Activar modo oscuro OLED"
+                  title="Modo oscuro OLED"
                   aria-pressed={theme === 'dark'}
-                  className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-semibold transition ${
+                  className={`inline-flex h-7 w-8 items-center justify-center rounded-lg transition ${
                     theme === 'dark'
                       ? 'bg-black text-teal-400 ring-1 ring-neutral-700'
                       : 'text-slate-500 hover:text-slate-900'
                   }`}
                 >
-                  <Moon className="h-3.5 w-3.5" />
-                  <span className="hidden md:inline">Oscuro</span>
+                  <Moon className="h-4 w-4" />
                 </button>
               </div>
             </div>
@@ -366,6 +390,16 @@ export default function App() {
                 />
               </div>
             </div>
+          )}
+
+          {activeTab === 'crypto' && (
+            <CryptoView
+              salaryResult={result}
+              transactions={cryptoTransactions}
+              onChangeTransactions={setCryptoTransactions}
+              isDark={theme === 'dark'}
+              onNotify={showToast}
+            />
           )}
 
           {activeTab === 'charts' && (
@@ -404,7 +438,7 @@ export default function App() {
         aria-label="Navegación móvil"
         className="fixed inset-x-0 bottom-0 z-30 border-t border-slate-200/90 bg-white/95 backdrop-blur-md dark:border-neutral-800 dark:bg-black/95 lg:hidden"
       >
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-6">
           {navItems.map((item) => {
             const active = activeTab === item.id;
             return (
