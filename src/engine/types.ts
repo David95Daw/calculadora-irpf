@@ -233,6 +233,16 @@ export interface FiscalYearConfig {
       ceutaMelillaReduction: number;
     };
     stateScale: TaxBracket[];
+    savingsScale: TaxBracket[];
+    cryptoRentaCasillas: {
+      disposalsHeader: string;
+      disposalsRange: string;
+      stakingCapitalMobiliario: string;
+      airdropsBaseGeneral: string;
+      modelo721Threshold: number;
+      lossOffsetCapitalMobiliarioLimit: number;
+      lossCarryforwardYears: number;
+    };
     stateMinimums: PersonalMinimums;
     regions: Record<RegionId, RegionFiscalConfig>;
   };
